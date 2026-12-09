@@ -1,0 +1,19 @@
+{
+  "upstream": "a8bd183b669f798da42cb2a97ab805514d0771e3",
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "llama_tag": "b13075",
+  "llama_commit": "c0bdc415ba4e845d6d26dc952148a2be50bd4201",
+  "seed": 2026,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "learning_rate": 0.0001,
+  "epochs": 2,
+  "batch_size": 1,
+  "gradient_accumulation": 8,
+  "max_sequence_length": 1024,
+  "max_new_tokens": 256,
+  "save_steps": 75,
+  "quantization": "Q4_K_M"
+}
