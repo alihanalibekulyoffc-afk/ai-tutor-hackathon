@@ -54,6 +54,7 @@ def main():
         import zipfile
 
         MODE = {args.mode!r}  # smoke или train
+        RUN_SMOKE_GATE = True  # В train сначала проверяет SFT, экспорт и GGUF на той же GPU-сессии.
         RESUME_FROM = ""  # Абсолютный путь к checkpoint-N из подключённого приватного Output.
         EVAL_PER_GROUP = 0  # 0 = все 178 записей внутренней валидации.
 
@@ -108,6 +109,17 @@ def main():
         data = scratch / "data"
         stage("prepare", sys.executable, "-m", "ml.prepare_data", "--output", data)
         (output / "dataset_audit.json").write_bytes((data / "audit.json").read_bytes())
+        if MODE == "train" and RUN_SMOKE_GATE and not RESUME_FROM:
+            gate = output / "smoke_gate"
+            stage("gate_training", sys.executable, "-m", "ml.train", "--data", data,
+                  "--output", gate, "--mode", "smoke")
+            stage("gate_export", sys.executable, "-m", "ml.export_gguf",
+                  "--adapter", gate / "adapter", "--output", scratch / "gate-model",
+                  "--scratch", scratch / "export")
+            stage("gate_gguf", sys.executable, "-m", "ml.verify_model", "--model",
+                  scratch / "gate-model/model.gguf", "--validation", data / "validation.jsonl",
+                  "--scratch", scratch / "export", "--output", gate / "gguf", "--per-group", "1")
+            print("Smoke passed: starting full training in the same Kaggle version", flush=True)
         resume = ["--resume-from", RESUME_FROM] if RESUME_FROM else []
         stage(MODE, sys.executable, "-m", "ml.train", "--data", data,
               "--output", output, "--mode", MODE, *resume)
