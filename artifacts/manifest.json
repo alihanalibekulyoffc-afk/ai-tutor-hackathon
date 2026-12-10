@@ -1,0 +1,15 @@
+{
+  "model": "model.gguf",
+  "bytes": 534701696,
+  "sha256": "933e91541bb6f014dfa61f78c1709e17ce6eb51bc247503d752388ce649bec3d",
+  "quantization": "Q4_K_M",
+  "base_model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "source": "a8bd183b669f798da42cb2a97ab805514d0771e3",
+  "llama_tag": "b13075",
+  "llama_commit": "c0bdc415ba4e845d6d26dc952148a2be50bd4201",
+  "adapter": "train/adapter",
+  "kaggle_version": 4,
+  "kaggle_script_version_id": 380468596,
+  "kaggle_notebook": "https://www.kaggle.com/code/madiyar123zxc/qwen35-tutor-kz?scriptVersionId=380468596"
+}
